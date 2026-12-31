@@ -897,3 +897,21 @@ body.new-year .countdown-title {
     scroll-behavior: auto !important;
   }
 }
+
+.official-live-link {
+  display: inline-block;
+  padding: 11px 19px;
+  margin-top: 8px;
+  border-radius: 9px;
+  color: #17131a;
+  background: #f5c76b;
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 900;
+  transition: .25s;
+}
+
+.official-live-link:hover {
+  background: #ffe5a1;
+  transform: scale(1.04);
+}
