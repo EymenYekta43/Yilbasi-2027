@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b18">
+  <meta name="description" content="Yılbaşı 2027 canlı yayınları, geri sayım, kar yağışı ve kutlama merkezi.">
+  <title>Yılbaşı 2027 | Canlı Yayın Merkezi</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Konfeti kütüphanesi -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="brand-icon">✦</span>
+      <span>EYEM <small>NEW YEAR CENTER</small></span>
+    </a>
+
+    <div class="live-indicator">
+      <span class="live-dot"></span>
+      CANLI YILBAŞI MERKEZİ
+    </div>
+
+    <div class="top-clock" id="currentClock">00:00:00</div>
+  </header>
+
+  <main class="main-layout">
+
+    <!-- SOL PANEL -->
+    <aside class="sidebar">
+
+      <section class="hero-card glass">
+        <div class="hero-decoration">✧</div>
+
+        <div class="tree-illustration">
+          <div class="tree-star">★</div>
+          <div class="tree-layer layer-one"></div>
+          <div class="tree-layer layer-two"></div>
+          <div class="tree-layer layer-three"></div>
+          <div class="tree-trunk"></div>
+          <div class="tree-light light-one"></div>
+          <div class="tree-light light-two"></div>
+          <div class="tree-light light-three"></div>
+          <div class="tree-light light-four"></div>
+        </div>
+
+        <div class="eyebrow">✦ ÖZEL YILBAŞI GECESİ ✦</div>
+        <h1 id="mainTitle">2027'ye<br><span>Hoş Geldin!</span></h1>
+        <p class="hero-description" id="heroDescription">
+          Yeni umutlar, yeni başlangıçlar ve unutulmaz bir gece.
+        </p>
+
+        <div class="countdown-title" id="countdownLabel">
+          YENİ YILA KALAN SÜRE
+        </div>
+
+        <div class="countdown-grid" id="countdown">
+          <div class="time-box">
+            <strong id="days">00</strong>
+            <span>GÜN</span>
+          </div>
+          <div class="time-box">
+            <strong id="hours">00</strong>
+            <span>SAAT</span>
+          </div>
+          <div class="time-box">
+            <strong id="minutes">00</strong>
+            <span>DAKİKA</span>
+          </div>
+          <div class="time-box">
+            <strong id="seconds">00</strong>
+            <span>SANİYE</span>
+          </div>
+        </div>
+
+        <div class="countdown-footer">
+          <span>✦</span>
+          <span id="countdownFooter">2027 • YENİ BİR BAŞLANGIÇ</span>
+          <span>✦</span>
+        </div>
+      </section>
+
+      <!-- KONTROLLER -->
+      <section class="settings-card glass">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">KİŞİSELLEŞTİR</span>
+            <h2>Gece Ayarları</h2>
+          </div>
+          <span class="settings-icon">⚙</span>
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <strong>Kar Yağışı</strong>
+            <small>Arka plan kar efektini ayarla</small>
+          </div>
+
+          <div class="snow-controls" id="snowControls">
+            <button data-snow="off" class="snow-option">Kapalı</button>
+            <button data-snow="normal" class="snow-option active">Normal</button>
+            <button data-snow="heavy" class="snow-option">Yoğun</button>
+          </div>
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <strong>Kutlama Sesi</strong>
+            <small>Yılbaşı ses efektlerini etkinleştir</small>
+          </div>
+          <button class="sound-button" id="soundPermission">
+            <span>♫</span> Sesi Etkinleştir
+          </button>
+        </div>
+
+        <div class="setting-divider"></div>
+
+        <button class="test-button" id="simulateButton">
+          <span>🎆</span>
+          <span>
+            <strong>Yılbaşını Simüle Et</strong>
+            <small>Konfeti ve ileri sayımı test et</small>
+          </span>
+          <span class="button-arrow">→</span>
+        </button>
+
+        <button class="reset-button" id="resetButton">
+          ↺ Gerçek geri sayıma dön
+        </button>
+      </section>
+
+      <div class="sidebar-footer">
+        <span>✦</span> MADE WITH LOVE BY EYEM HOLDING
+        <span>✦</span>
+      </div>
+
+    </aside>
+
+    <!-- SAĞ PANEL -->
+    <section class="broadcast-section">
+
+      <div class="broadcast-header">
+        <div>
+          <div class="eyebrow">TELEVİZYON VE EĞLENCE</div>
+          <h2>Canlı Yayın Merkezi <span class="gold-star">✦</span></h2>
+          <p>Sevdiğin kanalları aynı ekranda takip et.</p>
+        </div>
+
+        <div class="broadcast-status">
+          <span class="live-dot"></span>
+          <span id="channelCount">4 KANAL</span>
+        </div>
+      </div>
+
+      <div class="broadcast-toolbar">
+        <span>YAYINLAR</span>
+        <span class="toolbar-hint">Sürükleyerek sırala · Çift tıkla odaklan</span>
+      </div>
+
+      <div class="channel-grid" id="channelGrid">
+
+        <!-- Kanallar JavaScript tarafından oluşturulur -->
+
+      </div>
+
+      <div class="broadcast-footer glass">
+        <div class="footer-symbol">✧</div>
+        <div>
+          <strong>Birlikte 2027'ye!</strong>
+          <p>Yeni yılın mutluluk, sağlık ve başarı getirmesi dileğiyle.</p>
+        </div>
+        <div class="footer-year">2027</div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- YILBAŞI KUTLAMA BİLDİRİMİ -->
+  <div class="celebration-overlay" id="celebrationOverlay">
+    <div class="celebration-content">
+      <div class="celebration-stars">✦ ✧ ★ ✧ ✦</div>
+      <div class="celebration-icon">🎆</div>
+      <div class="celebration-small">EYEM HOLDING SUNAR</div>
+      <h2>Mutlu Yıllar<br><span>2027!</span></h2>
+      <p>Yeni yılınız kutlu olsun!</p>
+      <button id="closeCelebration">Kutlamaya Devam Et ✨</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
